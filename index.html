@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Nusantara</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav>
+    <a href="#home" class="logo">
+  <img src="image/logo.png" alt="Kopi Nusantara">
+  <span>Kopi Nusantara</span>
+</a>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="slider">
+  <div class="slider-track">
+    <div class="slide" style="background-image: url('image/slide1.webp')"></div>
+    <div class="slide" style="background-image: url('image/slide2.webp')"></div>
+    <div class="slide" style="background-image: url('image/slide3.webp')"></div>
+  </div>
+</div>
+
+    <div class="hero-content">
+      <h1>Every Cup Tells a Story</h1>
+      <p>Premium Indonesian Coffee, crafted with passion.</p>
+      <button onclick="document.querySelector('#menu').scrollIntoView({behavior: 'smooth'})">
+        Explore Our Menu
+      </button>
+    </div>
+
+    <div class="slider-dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <h2>Our Process</h2>
+    <p>From farm to cup, every step matters.</p>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-icon">01</div>
+        <h3>We Source</h3>
+        <p>Handpicked beans from the finest farms across Indonesia — Aceh, Toraja, and Flores.</p>
+      </div>
+
+      <div class="process-divider">→</div>
+
+      <div class="process-step">
+        <div class="step-icon">02</div>
+        <h3>We Roast</h3>
+        <p>Every batch roasted fresh daily to bring out the unique character of each bean.</p>
+      </div>
+
+      <div class="process-divider">→</div>
+
+      <div class="process-step">
+        <div class="step-icon">03</div>
+        <h3>We Serve</h3>
+        <p>Brewed with precision and served with heart — every cup tells our story.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us" id="why">
+  <h2>Why Choose Us</h2>
+  <div class="why-list">
+    <div class="why-item">
+      <div class="why-number">01</div>
+      <div class="why-content">
+        <h3>100% Indonesian Beans</h3>
+        <p>Sourced directly from farmers across the archipelago. Aceh, Toraja, and Flores.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-number">02</div>
+      <div class="why-content">
+        <h3>Fresh Daily Roast</h3>
+        <p>Every batch roasted fresh each morning for maximum flavor and aroma.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-number">03</div>
+      <div class="why-content">
+        <h3>Sustainable Sourcing</h3>
+        <p>We partner with local farmers who practice ethical and eco-friendly farming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="menu" id="menu">
+    <h2>Our Menu</h2>
+    <p>Handpicked selections from the finest Indonesian beans.</p>
+    <input type="text" class="search-bar" placeholder="Search menu...">
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="hot">Hot</button>
+      <button class="filter-btn" data-category="cold">Cold</button>
+    </div>
+    <div class="menu-grid"></div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-header">
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>"Kopinya enak banget! Pelayanannya juga cepat dan ramah. Recommended banget!"</p>
+        <h4>Andi Wijaya</h4>
+        <span>⭐⭐⭐⭐⭐</span>
+      </div>
+      <div class="testimonial-card">
+        <p>"Suasana coffee shop-nya nyaman buat kerja, harga terjangkau. Bakal balik lagi!"</p>
+        <h4>Siti Rahma</h4>
+        <span>⭐⭐⭐⭐⭐</span>
+      </div>
+      <div class="testimonial-card">
+        <p>"Menu kopinya variatif dan rasanya konsisten. Baristanya juga ramah-ramah."</p>
+        <h4>Budi Santoso</h4>
+        <span>⭐⭐⭐⭐⭐</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-content">
+      <h2>Our Story</h2>
+      <p>Born from a deep love for Indonesian coffee culture, Kopi Nusantara was founded to bring the finest beans from across the archipelago to your cup. Every brew is a journey through our rich coffee heritage.</p>
+      <p>From the highlands of Aceh to the slopes of Flores, we source only the best — sustainably grown, carefully roasted, and served with heart.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Get In Touch</h2>
+    <p>Have a question or want to collaborate? We'd love to hear from you.</p>
+    <div class="contact-info">
+      <p>📍 Jakarta, Indonesia</p>
+      <p>📧 hello@kopinusantara.com</p>
+      <p>📱 +62 812 3456 7890</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+  <img src="image/logo.png" alt="Kopi Nusantara">
+  <span>Kopi Nusantara</span>
+</a>
+        <p class="tagline">Premium Indonesian Coffee, crafted with passion.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📍 Jakarta, Indonesia</p>
+        <p>✉️ hello@kopinusantara.com</p>
+        <p>📞 +62 812 3456 7890</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Kopi Nusantara. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/6281234567890" target="_blank" class="whatsapp-btn">
+    💬 Order via WhatsApp
+  </a>
+
+  <script src="menu.js"></script>
+</body>
+</html>
