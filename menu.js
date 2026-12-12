@@ -55,6 +55,26 @@ const searchBar = document.querySelector('.search-bar');
 
 let activeFilter = 'all';
 
+/* =========================================================
+   SETUP SCROLL REVEAL OBSERVER (Harus dideklarasi sebelum render)
+   ========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target); 
+        }
+    });
+}, { 
+    threshold: 0.15, 
+    rootMargin: "0px 0px -50px 0px" 
+});
+
+// Daftarin elemen HTML statis
+setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}, 0);
+
 function renderMenu() {
     const keyword = searchBar.value.toLowerCase().trim();
 
@@ -72,7 +92,7 @@ function renderMenu() {
 
     filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = 'menu-card';
+        card.className = 'menu-card reveal';
         card.innerHTML = `
             <img src="${item.img}" alt="${item.name}">
             <div class="card-body">
@@ -82,6 +102,7 @@ function renderMenu() {
             </div>
         `;
         menuGrid.appendChild(card);
+        revealObserver.observe(card); // Daftarin ke observer animasi
     });
 }
 
@@ -260,3 +281,19 @@ window.addEventListener('resize', () => {
     void sliderTrack.offsetHeight;
     sliderTrack.classList.remove('no-transition');
 });
+
+/* =========================================================
+   4. STICKY NAVBAR & SCROLL REVEAL
+   ========================================================= */
+
+// Sticky Navbar Effect
+const navbar = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// Scroll Reveal Animation (Sudah dipindah ke atas)
