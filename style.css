@@ -6,6 +6,28 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* Biar pas diklik nggak ketutup navbar */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #faf6f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #e8c99a;
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #2c1a0e;
+}
+
+/* Text Selection */
+::selection {
+    background-color: #e8c99a;
+    color: #2c1a0e;
 }
 
 body {
@@ -60,8 +82,9 @@ nav a {
     font-weight: 500;
 }
 
-nav a:hover {
+nav a:hover, nav a.active {
     color: #e8c99a;
+    font-weight: 700;
 }
 
 /* ===== HERO ===== */
@@ -418,6 +441,11 @@ nav a:hover {
     width: 100%;
     height: 180px;
     object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.menu-card:hover img {
+    transform: scale(1.1);
 }
 
 .card-body {

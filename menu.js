@@ -297,3 +297,31 @@ window.addEventListener('scroll', () => {
 });
 
 // Scroll Reveal Animation (Sudah dipindah ke atas)
+
+/* =========================================================
+   SCROLLSPY (Active Nav Link)
+   ========================================================= */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+const scrollSpyOptions = {
+    root: null,
+    rootMargin: '-20% 0px -70% 0px', // Deteksi pas section ada di tengah layar
+    threshold: 0
+};
+
+const scrollSpyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${id}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+}, scrollSpyOptions);
+
+sections.forEach(section => scrollSpyObserver.observe(section));
